@@ -131,9 +131,9 @@ def main(count, day, days, weekday, platform_system, year, month):
         if end == "6":
             q1 = input("Enter number of week you want to edit:\n|1| -> |This week|\n|2| -> |Next week|\n$~ ")
             clear(platform_system)
+            left_of_week = 7 - days.index(weekday)
             if q1 == "1":
                 edit_file = "toDo.cfg"
-                left_of_week = 7 - days.index(weekday)
                 print("Enter number of day you want to edit:")
                 days_printed = []
                 for i in range(left_of_week):
@@ -155,8 +155,11 @@ def main(count, day, days, weekday, platform_system, year, month):
                              
             elif q1 == "2":                
                 edit_file = "toDo.cfg.next"
+                temp_day = days[0]
                 print("Enter number of day you want to edit:")
+                if left_of_week == 1: days[0] = "Tomorrow"
                 for i in range(7): print(f"|{i + 1}| -> |{days[i]}|")
+                days[0] = temp_day
                 q2 = input("$~ ")
                 try: q2 = int(q2)
                 except ValueError: input("invalid input");sys.exit()
